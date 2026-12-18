@@ -1,48 +1,45 @@
-# SRT Translator Web App
+# SRT Translator
 
-A professional web application designed to automatically translate English SubRip (.srt) subtitle files into French. The application provides a sleek, modern user interface with real-time translation progress.
+Application web qui traduit automatiquement des fichiers de sous-titres **SubRip (.srt) de l'anglais vers le français**, avec suivi de la progression en temps réel.
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 
-## Features
+## Fonctionnalités
 
-- Translates English subtitles to French using Google Translate (via deep-translator).
-- Built with Python (FastAPI) and Vanilla JavaScript/CSS.
-- Asynchronous processing with WebSocket integration for real-time progress tracking.
-- Drag-and-drop interface with a dark glassmorphic design.
-- Strictly uses solid colors (purple, blue, green, red) without gradients.
+- Traduction de sous-titres anglais → français via Google Translate (bibliothèque `deep-translator`)
+- Traitement asynchrone avec progression en temps réel par WebSocket
+- Interface glisser-déposer au design sombre « glassmorphism »
+- Téléchargement du fichier `.srt` traduit en un clic
 
-## Prerequisites
+## Stack technique
 
-- Python 3.8+
-- pip (Python package installer)
+| Composant | Technologie |
+|---|---|
+| Backend | Python, FastAPI, Uvicorn |
+| Traduction | deep-translator, pysrt |
+| Frontend | HTML5, CSS3, JavaScript vanilla (WebSockets) |
 
 ## Installation
 
-1. Clone this repository or download the source code.
-2. Navigate to the project directory.
-3. Install the required dependencies:
+Prérequis : Python 3.8+ et pip.
 
 ```bash
+git clone https://github.com/kabirsib349/srt-translator.git
+cd srt-translator
 pip install -r requirements.txt
 ```
 
-## Usage
+## Utilisation
 
-1. Start the FastAPI backend server:
+1. Lance l'application :
 
 ```bash
 python -m uvicorn main:app --port 8000
 ```
 
-2. Open your web browser and navigate to:
-   http://localhost:8000
-
-3. Drag and drop your English `.srt` file into the designated area.
-4. Wait for the real-time translation to reach 100%.
-5. Click the "Download" button to save your translated French `.srt` file.
-
-## Technical Stack
-
-- Backend: FastAPI, Python, Uvicorn
-- Translation Engine: deep-translator, pysrt
-- Frontend: HTML5, CSS3, Vanilla JavaScript (WebSockets)
+2. Ouvre http://localhost:8000 dans ton navigateur.
+3. Glisse-dépose ton fichier `.srt` en anglais dans la zone prévue.
+4. Suis la progression de la traduction en temps réel jusqu'à 100 %.
+5. Clique sur « Download » pour récupérer le fichier traduit en français.
